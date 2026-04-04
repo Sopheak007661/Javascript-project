@@ -3,6 +3,8 @@ body {
   padding: 20px;
   font-family: "Montserrat", sans-serif;
   background-color: #f7f7f7;
+  color:rgb(19, 104, 169);
+  background-color: rgb(25, 70, 116);
 }
 
 .container {
@@ -20,12 +22,16 @@ h1 {
   text-align: center;
   margin-top: 0;
   margin-bottom: 20px;
+  font-family: mono;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+
 }
 
 .form {
   display: flex;
   flex-direction: column;
   align-items: center;
+  color:gray;
 }
 
 label {
@@ -60,4 +66,7 @@ button:hover {
   margin-top: 20px;
   font-size: 24px;
   font-weight: bold;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  color: #403e3e;
 }

@@ -1,31 +1,42 @@
-const btnEl = document.getElementById("btn");
-const birthdayEl = document.getElementById("birthday");
-const resultEl = document.getElementById("result");
-
-function calculateAge() {
-  const birthdayValue = birthdayEl.value;
-  if (birthdayValue === "") {
-    alert("Please enter your birthday");
-  } else {
-    const age = getAge(birthdayValue);
-    resultEl.innerText = `Your age is ${age} ${age > 1 ? "years" : "year"} old`;
+const birthday_input = document.getElementById("birthday_input");
+const btn_submit = document.getElementById("btn_submit");
+const display = document.getElementById("display_result");
+function get_age()
+  {
+    let value = birthday_input.value;
+    if( value === "")
+    {
+       alert("Please enter your date of birth")
+    }
+    else
+    {
+      let result = calulate_age(value);
+      display.innerHTML = `Your age is ${result} ${result > 1 ? "years" : "year"} old`;
+    }
   }
-}
-
-function getAge(birthdayValue) {
-  const currentDate = new Date();
-  const birthdayDate = new Date(birthdayValue);
-  let age = currentDate.getFullYear() - birthdayDate.getFullYear();
-  const month = currentDate.getMonth() - birthdayDate.getMonth();
-
-  if (
-    month < 0 ||
-    (month === 0 && currentDate.getDate() < birthdayDate.getDate())
-  ) {
-    age--;
+function calulate_age(value_input)
+  {
+    let today_date = new Date(); // Present date
+    let birth_date = new Date(value_input);
+    let age =today_date.getFullYear() - birth_date.getFullYear();
+    let month = today_date.getMonth() - birth_date.getMonth();
+    if( month < 0 || (month === 0 && today_date.getDate() <birth_date.getDate()))
+    {
+      age--;
+    } 
+    return age;
   }
+  btn_submit.addEventListener("click",get_age);
 
-  return age;
-}
 
-btnEl.addEventListener("click", calculateAge);
+
+
+
+
+
+
+
+
+
+
+
